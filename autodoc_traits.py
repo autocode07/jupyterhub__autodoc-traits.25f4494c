@@ -182,10 +182,6 @@ class TraitDocumenter(AttributeDocumenter):
         - Documenter.add_directive_header:          https://github.com/sphinx-doc/sphinx/blob/v6.0.0b2/sphinx/ext/autodoc/__init__.py#L504-L524
         """
         default_value = self.object.default_value
-        if default_value is Undefined:
-            default_value = ""
-        else:
-            default_value = repr(default_value)
 
         traitlets_type = self.object.__class__.__name__  # Bool
 
