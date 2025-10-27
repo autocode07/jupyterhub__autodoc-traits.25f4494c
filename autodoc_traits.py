@@ -90,7 +90,6 @@ class ConfigurableDocumenter(ClassDocumenter):
         #
         config_trait_members = self.object.class_traits(config=True).items()
         for trait_tuple in config_trait_members:
-            name, trait = trait_tuple
             if not trait.__doc__:
                 warnings.warn(
                     f"""
