@@ -89,32 +89,6 @@ class ConfigurableDocumenter(ClassDocumenter):
         #        See https://github.com/jupyterhub/autodoc-traits/issues/27
         #
         config_trait_members = self.object.class_traits(config=True).items()
-        for trait_tuple in config_trait_members:
-            name, trait = trait_tuple
-            if not trait.__doc__:
-                warnings.warn(
-                    f"""
-                    Documenting {self.object.__name__}.{trait.name} without a help string because it has config=True.
-
-                    Including undocumented config=True traits is deprecated in autodoc-traits 1.1.
-                    Add a help string:
-
-                        {trait.name} = {trait.__class__.__name__}(
-                            help="...",
-                        )
-
-                    to keep this trait in your docs,
-                    or include it explicitly via :members:
-                    """,
-                    FutureWarning,
-                )
-                # FIXME: in the unlikely event that the patched trait
-                # is documented multiple times in the same build,
-                # this patch will cause it to have a truthy help string
-                # elsewhere, not just in this autoconfigurable instance.
-                trait.__doc__ = trait.help = "No help string is provided."
-            if trait_tuple not in members:
-                members.append(trait_tuple)
 
         return check, members
 
