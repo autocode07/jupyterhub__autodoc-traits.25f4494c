@@ -56,7 +56,20 @@ class ConfigurableDocumenter(ClassDocumenter):
         only used by other parent like Documenter classes having members of this
         class' configured "documentertype" - such as ModuleDocumenter.
         """
-        return isinstance(member, MetaHasTraits)
+        # Only document classes, not attributes
+        if isattr:
+            return False
+    
+        # Check if it's a class and has the MetaHasTraits metaclass
+        try:
+            if not isinstance(member, type) or not isinstance(member, MetaHasTraits):
+                return False
+        
+            # Check if the class has any configurable traits
+            configurable_traits = member.class_traits(config=True)
+            return len(configurable_traits) > 0
+        except (AttributeError, TypeError):
+            return False
 
     def get_object_members(self, want_all):
         """
